@@ -1,0 +1,9 @@
+# Fichiers générés par la compilation : ne jamais les committer
+bin/
+obj/
+
+# Fichiers propres à ta machine / ton IDE
+*.user
+.vs/
+.vscode/
+.idea/

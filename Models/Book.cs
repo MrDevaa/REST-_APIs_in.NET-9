@@ -1,10 +1,13 @@
-﻿namespace FirstAPI.Models
+namespace FirstAPI.Models;
+
+/// <summary>
+/// L'entité "métier" : c'est la représentation INTERNE d'un livre.
+/// Elle n'est jamais envoyée ou reçue directement par l'API (on utilise les DTOs dans Contracts/).
+/// </summary>
+public sealed class Book
 {
-    public class Book
-    {
-        public int Id { get; set; }
-        public string Title { get; set; } = null!;
-        public string Author { get; set; } = null!;
-        public int YearPublished { get; set; }
-    }
+    public int Id { get; init; }
+    public required string Title { get; init; }
+    public required string Author { get; init; }
+    public int YearPublished { get; init; }
 }

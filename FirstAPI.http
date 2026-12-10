@@ -1,39 +1,49 @@
 @rootURL = https://localhost:7190
 
-
-GET {{rootURL}}/weatherforecast/
+### Tous les livres
+GET {{rootURL}}/api/books
 Accept: application/json
 
-###
-GET {{rootURL}}/api/book
+### Un livre par ID
+GET {{rootURL}}/api/books/2
 Accept: application/json
 
-### Obtenir un livre par ID
-GET {{rootURL}}/api/book/2
+### Livre inexistant -> 404
+GET {{rootURL}}/api/books/999
 Accept: application/json
 
-###
-POST {{rootURL}}/api/book
+### Créer un livre (pas d'id : le serveur le génère) -> 201
+POST {{rootURL}}/api/books
 Content-Type: application/json
 
 {
-  "id": 6,
   "title": "C# unlock",
   "author": "Alen",
   "yearPublished": 2025
 }
 
-###
-PUT {{rootURL}}/api/book/5
+### Validation : titre vide -> 400 avec le détail des erreurs
+POST {{rootURL}}/api/books
 Content-Type: application/json
 
 {
-  "id": 5,
+  "title": "",
+  "author": "Alen",
+  "yearPublished": 2025
+}
+
+### Modifier un livre (l'id vient de l'URL) -> 204
+PUT {{rootURL}}/api/books/5
+Content-Type: application/json
+
+{
   "title": "C# unlock",
   "author": "Alen",
   "yearPublished": 2025
 }
 
-###
-DELETE {{rootURL}}/api/book/4
-Accept: application/json
+### Supprimer un livre -> 204
+DELETE {{rootURL}}/api/books/4
+
+### Voir la doc OpenAPI générée
+GET {{rootURL}}/openapi/v1.json
